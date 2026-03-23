@@ -3,6 +3,7 @@
 import logging
 import pandas as pd
 import pathlib
+import requests
 
 
 def get_logger(logger_name):
@@ -34,3 +35,24 @@ def load_transactions_xlsx(file_path_str: str) -> tuple[bool, pd.DataFrame]:
         module_logger.error(f"Function load_transactions_xlsx failed due to exception: {e}. Returning empty DataFrame")
         return False, pd.DataFrame()
 
+
+def get_currency_rates(currency_codes: list[str]) -> dict[str, float]:
+    module_logger.debug(f"Function get_currency_rates called  with currency_codes: '{currency_codes}'")
+    BASE_URL = "https://www.cbr-xml-daily.ru/daily_json.js"
+    currency_rates = {}
+    try:
+        module_logger.info(f"Making request to {BASE_URL} for currency rates.")
+        response = requests.get(BASE_URL)
+        response.raise_for_status()
+        module_logger.info(f"Request succeeded.")
+        data = response.json()
+        for currency_code in currency_codes:
+            currency_rates[currency_code] = data["Valute"][currency_code]["Value"]
+        module_logger.info(f"Returning required currency rates.")
+        return currency_rates
+    except requests.exceptions.HTTPError as e:
+        module_logger.error(f"HTTP error occurred: {e}")
+        raise e
+    except Exception as e:
+        module_logger.error(f"Function get_currency_rates failed due to exception: {e}")
+        raise e
