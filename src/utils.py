@@ -1,6 +1,7 @@
 """module with utility functions"""
 
 import logging
+import pandas as pd
 import pathlib
 
 
@@ -13,3 +14,23 @@ def get_logger(logger_name):
     file_handler.setFormatter(file_formatter)
     logger.addHandler(file_handler)
     return logger
+
+
+module_logger = get_logger(__name__)
+
+
+def load_transactions_xlsx(file_path_str: str) -> tuple[bool, pd.DataFrame]:
+    module_logger.debug(f"Function load_transactions_xlsx called with file_path_str: '{file_path_str}'.")
+    file_path = pathlib.Path(file_path_str)
+    if not file_path.is_file() or file_path.stat().st_size == 0:
+        module_logger.info("Specified file was not found or is empty. Returning empty DataFrame.")
+        return False, pd.DataFrame()
+    try:
+        module_logger.debug(f"Reading file: {file_path_str}")
+        transactions_df = pd.read_excel(file_path)
+        module_logger.info(f"Data read from {file_path_str} is successful. Returning DataFrame with transactions data.")
+        return True, transactions_df
+    except Exception as e:
+        module_logger.error(f"Function load_transactions_xlsx failed due to exception: {e}. Returning empty DataFrame")
+        return False, pd.DataFrame()
+
