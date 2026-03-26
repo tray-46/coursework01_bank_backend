@@ -9,7 +9,7 @@ from config import ROOT_DIR
 from src.utils.file_management import load_transactions_xlsx
 
 
-@patch('pathlib.Path.is_file')
+@patch("pathlib.Path.is_file")
 def test_load_transactions_xlsx_no_file(mocked_path_is_file: Mock) -> None:
     mocked_path_is_file.return_value = False
     result = load_transactions_xlsx("non_existing_file.xlsx")

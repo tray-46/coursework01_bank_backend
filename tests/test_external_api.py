@@ -11,13 +11,7 @@ from src.utils.external_api import get_currency_rates, get_stock_prices
 def test_get_currency_rates_base() -> None:
     mocked_response = Mock()
     mocked_response.status_code = 200
-    mocked_response.json.return_value = {
-        "Valute": {
-            "USD": {
-                "Value": 80.50
-            }
-        }
-    }
+    mocked_response.json.return_value = {"Valute": {"USD": {"Value": 80.50}}}
     with patch("requests.get", return_value=mocked_response):
         assert get_currency_rates(["USD"]) == {"USD": 80.50}
 
@@ -41,9 +35,7 @@ def test_get_currency_rates_request_http_error() -> None:
 def test_get_stock_prices_base() -> None:
     mocked_response = Mock()
     mocked_response.status_code = 200
-    mocked_response.json.return_value = {
-        "c": 175.5
-    }
+    mocked_response.json.return_value = {"c": 175.5}
     with patch("requests.get", return_value=mocked_response):
         assert get_stock_prices(["NVDA"]) == {"NVDA": "175.5 USD"}
 
@@ -51,9 +43,7 @@ def test_get_stock_prices_base() -> None:
 def test_get_stock_prices_no_ticker() -> None:
     mocked_response = Mock()
     mocked_response.status_code = 200
-    mocked_response.json.return_value = {
-        "c": 0
-    }
+    mocked_response.json.return_value = {"c": 0}
     with patch("requests.get", return_value=mocked_response):
         assert get_stock_prices(["NOTEXISTING"]) == {}
 

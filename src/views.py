@@ -7,8 +7,13 @@ import pandas as pd
 from config import USER_SETTINGS
 from src.utils.general import get_currency_overview, get_greeting_by_time, get_stock_overview, parse_datetime
 from src.utils.logger import get_logger
-from src.utils.transactions_processing import (filter_transactions_by_date, get_cards_stats, get_expenses_overview,
-                                               get_income_overview, get_top_expenses)
+from src.utils.transactions_processing import (
+    filter_transactions_by_date,
+    get_cards_stats,
+    get_expenses_overview,
+    get_income_overview,
+    get_top_expenses,
+)
 
 module_logger = get_logger(__name__)
 
@@ -46,8 +51,9 @@ def response_to_events_page(transactions_data: pd.DataFrame, datetime_str: str, 
     :param data_span: str with a key defining data span to display
     date_span possible values: "W" - week, "M" - month, "Y" - year, "ALL" - all
     """
-    module_logger.debug(f"Function response_to_events_page called "
-                        f"with datetime_str: '{datetime_str}' and data_span: '{data_span}'.")
+    module_logger.debug(
+        f"Function response_to_events_page called with datetime_str: '{datetime_str}' and data_span: '{data_span}'."
+    )
     datetime_dt = parse_datetime(datetime_str)
     try:
         filtered_transactions = filter_transactions_by_date(transactions_data, datetime_dt, data_span)

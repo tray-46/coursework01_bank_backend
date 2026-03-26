@@ -15,16 +15,16 @@ def parse_datetime(datetime_str: str, *, datetime_format: str = "%Y-%m-%d %H:%M:
     :param datetime_format: str with format of datetime
     :return: datetime object, if parsing failed returning current datetime
     """
-    module_logger.debug(f"Function parse_datetime called "
-                        f"with datetime_str: '{datetime_str}' and datetime_format: '{datetime_format}'.")
+    module_logger.debug(
+        f"Function parse_datetime called with datetime_str: '{datetime_str}' and datetime_format: '{datetime_format}'."
+    )
     try:
         datetime_dt = datetime.datetime.strptime(datetime_str, datetime_format)
     except TypeError:
         module_logger.error("Invalid 'datetime_str' argument type, 'str' expected.")
         datetime_dt = datetime.datetime.now()
     except ValueError:
-        module_logger.error(
-            f"Invalid format in datetime_str: '{datetime_str}'. Expected format: '{datetime_format}'.")
+        module_logger.error(f"Invalid format in datetime_str: '{datetime_str}'. Expected format: '{datetime_format}'.")
         datetime_dt = datetime.datetime.now()
     module_logger.info("Function parse_datetime completed successfully.")
     return datetime_dt
@@ -64,10 +64,7 @@ def get_currency_overview(currency_codes: list[str]) -> list[dict]:
     try:
         currency_rates = get_currency_rates(currency_codes)
         for key, value in currency_rates.items():
-            result.append({
-                "currency": key,
-                "rate": value
-            })
+            result.append({"currency": key, "rate": value})
         module_logger.info("Function get_currency_overview completed successfully.")
         return result
     except Exception as e:
@@ -86,10 +83,7 @@ def get_stock_overview(ticker_list: list[str]) -> list[dict]:
     try:
         stock_prices = get_stock_prices(ticker_list)
         for key, value in stock_prices.items():
-            result.append({
-                "stock": key,
-                "price": value
-            })
+            result.append({"stock": key, "price": value})
         module_logger.info("Function get_stock_overview completed successfully.")
         return result
     except Exception as e:

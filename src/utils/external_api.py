@@ -49,14 +49,10 @@ def get_stock_prices(ticker_list: list[str]) -> dict[str, str]:
     """
     module_logger.debug(f"Function get_stock_prices called  with ticker_list: '{ticker_list}'")
     url = STOCK_PRICES_URL
-    header = {
-        "X-Finnhub-Token": FINNHUB_API_KEY
-    }
+    header = {"X-Finnhub-Token": FINNHUB_API_KEY}
     stock_prices = {}
     for ticker in ticker_list:
-        params = {
-            "symbol": ticker
-        }
+        params = {"symbol": ticker}
         try:
             module_logger.info(f"Making request to {STOCK_PRICES_URL} for {ticker}.")
             response = requests.get(url, headers=header, params=params)

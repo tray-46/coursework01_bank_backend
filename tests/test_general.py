@@ -34,7 +34,7 @@ def test_parse_datetime_format_error(monkeypatch: pytest.MonkeyPatch) -> None:
         (datetime.datetime(2026, 4, 1, 17, 30), "Добрый день"),
         (datetime.datetime(2026, 4, 1, 18, 30), "Добрый вечер"),
         (datetime.datetime(2026, 4, 1, 23, 30), "Добрый вечер"),
-    ]
+    ],
 )
 def test_get_greeting_by_time(dt: datetime.datetime, expected: str) -> None:
     assert src.utils.general.get_greeting_by_time(dt) == expected
@@ -43,8 +43,10 @@ def test_get_greeting_by_time(dt: datetime.datetime, expected: str) -> None:
 @patch("src.utils.general.get_currency_rates")
 def test_get_currency_overview_base(mocked_get_currency_rates: Mock) -> None:
     mocked_get_currency_rates.return_value = {"USD": 80.50, "EUR": 91}
-    assert src.utils.general.get_currency_overview(["USD", "EUR"]) == [{"currency": "USD", "rate": 80.50},
-                                                                       {"currency": "EUR", "rate": 91}]
+    assert src.utils.general.get_currency_overview(["USD", "EUR"]) == [
+        {"currency": "USD", "rate": 80.50},
+        {"currency": "EUR", "rate": 91},
+    ]
 
 
 @patch("src.utils.general.get_currency_rates")
