@@ -4,6 +4,7 @@ import logging
 
 from config import ROOT_DIR
 
+
 def get_logger(logger_name: str) -> logging.Logger:
     """
     function for creating and setting up logger

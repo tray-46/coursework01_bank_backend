@@ -1,8 +1,11 @@
 import logging
 
+import pytest
+
 from src.utils.logger import get_logger
 
-def test_get_logger_base(caplog):
+
+def test_get_logger_base(caplog: pytest.LogCaptureFixture) -> None:
     logger = get_logger(__name__)
     assert isinstance(logger, logging.Logger)
     assert logger.name == __name__
@@ -23,7 +26,7 @@ def test_get_logger_base(caplog):
     assert caplog.records[1].levelname == "ERROR"
 
 
-def test_get_logger_error(caplog):
+def test_get_logger_error(caplog: pytest.LogCaptureFixture) -> None:
     logger = get_logger(__name__)
     logger.error("Error message")
     caplog.set_level(logging.WARNING)

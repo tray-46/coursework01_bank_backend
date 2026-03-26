@@ -1,18 +1,18 @@
 """module with function requesting data from APis"""
 
 import os
-import requests
 
+import requests
 from dotenv import load_dotenv
 
 from config import CURRENCY_RATES_URL, STOCK_PRICES_URL
-
 from src.utils.logger import get_logger
 
 load_dotenv()
 FINNHUB_API_KEY = os.getenv("FINNHUB_API_KEY")
 
 module_logger = get_logger(__name__)
+
 
 def get_currency_rates(currency_codes: list[str]) -> dict[str, float]:
     """
@@ -27,11 +27,11 @@ def get_currency_rates(currency_codes: list[str]) -> dict[str, float]:
         module_logger.info(f"Making request to {url} for currency rates.")
         response = requests.get(url)
         response.raise_for_status()
-        module_logger.info(f"Request succeeded.")
+        module_logger.info("Request succeeded.")
         data = response.json()
         for currency_code in currency_codes:
             currency_rates[currency_code] = data["Valute"][currency_code]["Value"]
-        module_logger.info(f"Returning required currency rates.")
+        module_logger.info("Returning required currency rates.")
         return currency_rates
     except requests.exceptions.HTTPError as e:
         module_logger.error(f"HTTP error occurred: {e}")
@@ -61,7 +61,7 @@ def get_stock_prices(ticker_list: list[str]) -> dict[str, str]:
             module_logger.info(f"Making request to {STOCK_PRICES_URL} for {ticker}.")
             response = requests.get(url, headers=header, params=params)
             response.raise_for_status()
-            module_logger.info(f"Request succeeded.")
+            module_logger.info("Request succeeded.")
             data = response.json()
             current_price = data["c"]
             if current_price == 0:

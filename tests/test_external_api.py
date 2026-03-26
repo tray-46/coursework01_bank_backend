@@ -1,12 +1,14 @@
-import pytest
+"""test_external_api.py with tests for external_api.py module functions"""
 
-import requests
 from unittest.mock import Mock, patch
+
+import pytest
+import requests
 
 from src.utils.external_api import get_currency_rates, get_stock_prices
 
 
-def test_get_currency_rates_base():
+def test_get_currency_rates_base() -> None:
     mocked_response = Mock()
     mocked_response.status_code = 200
     mocked_response.json.return_value = {
@@ -36,7 +38,7 @@ def test_get_currency_rates_request_http_error() -> None:
             get_currency_rates(["USD"])
 
 
-def test_get_stock_prices_base():
+def test_get_stock_prices_base() -> None:
     mocked_response = Mock()
     mocked_response.status_code = 200
     mocked_response.json.return_value = {
@@ -44,6 +46,7 @@ def test_get_stock_prices_base():
     }
     with patch("requests.get", return_value=mocked_response):
         assert get_stock_prices(["NVDA"]) == {"NVDA": "175.5 USD"}
+
 
 def test_get_stock_prices_no_ticker() -> None:
     mocked_response = Mock()

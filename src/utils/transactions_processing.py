@@ -1,15 +1,17 @@
 """modul with functions for processing transactions data"""
 
-import pandas as pd
-from typing import Optional
 from datetime import datetime, timedelta
+from typing import Optional
+
+import pandas as pd
+
 from src.utils.logger import get_logger
 
 module_logger = get_logger(__name__)
 
 
 def filter_transactions_by_date(transactions_data: pd.DataFrame, date_end: datetime,
-                        data_span: Optional[str] = "M") -> pd.DataFrame:
+                                data_span: Optional[str] = "M") -> pd.DataFrame:
     """
     function to get transactions data filtered by given date range
     :param transactions_data: DataFrame with transactions data
@@ -34,7 +36,8 @@ def filter_transactions_by_date(transactions_data: pd.DataFrame, date_end: datet
 
     match data_span:
         case "W":
-            period_start = date_end.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=date_end.weekday())
+            period_start = date_end.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(
+                days=date_end.weekday())
         case "M":
             period_start = datetime(date_end.year, date_end.month, 1)
         case "Y":
@@ -60,7 +63,7 @@ def get_cards_stats(transactions_data: pd.DataFrame) -> list[dict]:
                                                                cashback=("Кэшбэк", "sum"))
     for index, row in cards_stats.iterrows():
         card_stats = {
-            "last_digits": index[1:],
+            "last_digits": str(index)[1:],
             "total_spent": abs(round(float(row["spending"]), 2)),
             "cashback": round(float(row["cashback"]), 2)
         }
@@ -92,16 +95,18 @@ def get_top_expenses(transactions_data: pd.DataFrame, number_of_transactions: in
     return result
 
 
-
 def get_expenses_overview(transactions_data: pd.DataFrame, top_categories_number: int = 7) -> dict:
     """
     function to form income overview
+    :param top_categories_number: int with number of top expenses categories to display,
+    default 7, if number not positive display 1
     :param transactions_data: transactions_data: dataFrame with transactions data
-    :return: dict with total expense amount, list of dicts with category name and amount for it and list of dicts for transfers and cash
+    :return: dict with total expense amount, list of dicts with category name and amount for it
+    and list of dicts for transfers and cash
     """
     if top_categories_number <= 0:
         top_categories_number = 1
-    module_logger.debug(f"Function get_expenses_overview called.")
+    module_logger.debug("Function get_expenses_overview called.")
     expenses = transactions_data.loc[(transactions_data["Сумма операции"] < 0)]
     expenses_by_category = expenses.groupby("Категория")["Сумма операции"].sum().reset_index(name="Summed_Expenses")
 
@@ -120,23 +125,25 @@ def get_expenses_overview(transactions_data: pd.DataFrame, top_categories_number
     transfers_and_cash = expenses_by_category[
         (expenses_by_category["Категория"].isin(["Переводы", "Наличные"]))].sort_values(by="Summed_Expenses",
                                                                                         ascending=True)
-    result = dict()
+    result: dict[str, int | list] = dict()
     result["total_amount"] = abs(round(float(expenses["Сумма операции"].sum())))
-    result["main"] = list()
+    expenses_main = list()
     for index, row in result_expenses.iterrows():
         category_expenses = {
             "category": row["Категория"],
             "amount": abs(round(float(row["Summed_Expenses"])))
         }
-        result["main"].append(category_expenses)
+        expenses_main.append(category_expenses)
+    result["main"] = expenses_main
 
-    result["transfers_and_cash"] = list()
+    transfers_cash = list()
     for index, row in transfers_and_cash.iterrows():
         transfer_or_cash = {
             "category": row["Категория"],
             "amount": abs(round(float(row["Summed_Expenses"])))
         }
-        result["transfers_and_cash"].append(transfer_or_cash)
+        transfers_cash.append(transfer_or_cash)
+    result["transfers_and_cash"] = transfers_cash
 
     module_logger.info("Function get_expenses_overview completed successfully.")
     return result
@@ -148,21 +155,22 @@ def get_income_overview(transactions_data: pd.DataFrame) -> dict:
     :param transactions_data: dataFrame with transactions data
     :return: dict with total income amount and list of dicts with category name and amount for it
     """
-    module_logger.debug(f"Function get_income_overview called.")
+    module_logger.debug("Function get_income_overview called.")
     income = transactions_data.loc[(transactions_data["Сумма операции"] > 0)]
 
     income_by_category = income.groupby("Категория")["Сумма операции"].sum().reset_index(
         name="Summed_Income").sort_values(by="Summed_Income", ascending=False)
 
-    result = dict()
+    result: dict[str, int | list] = dict()
     result["total_amount"] = abs(round(float(income["Сумма операции"].sum())))
-    result["main"] = list()
+    income_main = list()
     for index, row in income_by_category.iterrows():
         income_category = {
             "category": row["Категория"],
             "amount": abs(round(float(row["Summed_Income"])))
         }
-        result["main"].append(income_category)
+        income_main.append(income_category)
+    result["main"] = income_main
 
     module_logger.info("Function get_income_overview completed successfully.")
     return result

@@ -1,12 +1,15 @@
 """test_file_management.py with tests for file_management.py module functions"""
-import pytest
-from src.utils.transactions_processing import filter_transactions_by_date, get_cards_stats, get_top_expenses, get_expenses_overview, get_income_overview
+
 from datetime import datetime
-import pandas as pd
+
 import numpy as np
+import pandas as pd
+
+from src.utils.transactions_processing import (filter_transactions_by_date, get_cards_stats, get_expenses_overview,
+                                               get_income_overview, get_top_expenses)
 
 
-def test_filter_transactions_by_date_base(sample_dataframe):
+def test_filter_transactions_by_date_base(sample_dataframe: pd.DataFrame) -> None:
     dt = datetime(2026, 3, 25)
     expected = pd.DataFrame({
         "Дата операции": ["01.01.2026 0:0:0", "01.03.2026 0:0:0", ],
@@ -31,7 +34,7 @@ def test_filter_transactions_by_date_base(sample_dataframe):
     pd.testing.assert_frame_equal(result, expected)
 
 
-def test_filter_transactions_by_date_w(sample_dataframe):
+def test_filter_transactions_by_date_w(sample_dataframe: pd.DataFrame) -> None:
     dt = datetime(2026, 3, 25)
     expected = pd.DataFrame({
         "Дата операции": [],
@@ -56,7 +59,7 @@ def test_filter_transactions_by_date_w(sample_dataframe):
     pd.testing.assert_frame_equal(result, expected, check_dtype=False)
 
 
-def test_filter_transactions_by_date_m(sample_dataframe):
+def test_filter_transactions_by_date_m(sample_dataframe: pd.DataFrame) -> None:
     dt = datetime(2026, 3, 25)
     expected = pd.DataFrame({
         "Дата операции": ["01.03.2026 0:0:0", ],
@@ -81,7 +84,7 @@ def test_filter_transactions_by_date_m(sample_dataframe):
     pd.testing.assert_frame_equal(result, expected)
 
 
-def test_filter_transactions_by_date_all(sample_dataframe):
+def test_filter_transactions_by_date_all(sample_dataframe: pd.DataFrame) -> None:
     dt = datetime(2026, 3, 25)
     expected = pd.DataFrame({
         "Дата операции": ["01.01.2026 0:0:0", "01.03.2026 0:0:0", ],
@@ -106,7 +109,7 @@ def test_filter_transactions_by_date_all(sample_dataframe):
     pd.testing.assert_frame_equal(result, expected)
 
 
-def test_filter_transactions_by_date_wrong_key(sample_dataframe):
+def test_filter_transactions_by_date_wrong_key(sample_dataframe: pd.DataFrame) -> None:
     dt = datetime(2026, 3, 25)
     expected = pd.DataFrame({
         "Дата операции": ["01.03.2026 0:0:0", ],
@@ -131,7 +134,7 @@ def test_filter_transactions_by_date_wrong_key(sample_dataframe):
     pd.testing.assert_frame_equal(result, expected)
 
 
-def test_get_cards_stats():
+def test_get_cards_stats() -> None:
     df = pd.DataFrame({
         "Дата операции": ["01.01.2026 0:0:0", "01.03.2026 0:0:0", ],
         "Дата платежа": ["01.01.2026", "01.03.2026", ],
@@ -154,7 +157,7 @@ def test_get_cards_stats():
                                    {"last_digits": "1112", "total_spent": 100.0, "cashback": 1.0}]
 
 
-def test_get_top_expenses():
+def test_get_top_expenses() -> None:
     df = pd.DataFrame({
         "Дата операции": ["01.01.2026 0:0:0", "01.03.2026 0:0:0", ],
         "Дата платежа": ["01.01.2026", "01.03.2026", ],
@@ -179,11 +182,13 @@ def test_get_top_expenses():
     ]
 
 
-def test_get_expenses_overview_base(sample_dataframe):
-    expected = {'total_amount': 200, 'main': [{'category': 'Супермаркеты', 'amount': 100}, {'category': 'Фастфуд', 'amount': 100}], 'transfers_and_cash': []}
+def test_get_expenses_overview_base(sample_dataframe: pd.DataFrame) -> None:
+    expected = {'total_amount': 200,
+                'main': [{'category': 'Супермаркеты', 'amount': 100}, {'category': 'Фастфуд', 'amount': 100}],
+                'transfers_and_cash': []}
     assert get_expenses_overview(sample_dataframe) == expected
     expected = {'total_amount': 200,
-                'main': [{'category': 'Супермаркеты', 'amount': 100},{'category': 'Остальное', 'amount': 100}],
+                'main': [{'category': 'Супермаркеты', 'amount': 100}, {'category': 'Остальное', 'amount': 100}],
                 'transfers_and_cash': []}
     assert get_expenses_overview(sample_dataframe, -1) == expected
     expected = {'total_amount': 300,
@@ -196,7 +201,6 @@ def test_get_expenses_overview_base(sample_dataframe):
     assert get_expenses_overview(df) == expected
 
 
-def test_get_income_overview(sample_dataframe):
+def test_get_income_overview(sample_dataframe: pd.DataFrame) -> None:
     expected = {'total_amount': 100, 'main': [{'amount': 100, 'category': 'Переводы'}]}
     assert get_income_overview(sample_dataframe) == expected
-

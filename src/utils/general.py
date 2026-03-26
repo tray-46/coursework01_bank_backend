@@ -2,8 +2,8 @@
 
 import datetime
 
-from src.utils.logger import get_logger
 from src.utils.external_api import get_currency_rates, get_stock_prices
+from src.utils.logger import get_logger
 
 module_logger = get_logger(__name__)
 
@@ -18,9 +18,9 @@ def parse_datetime(datetime_str: str, *, datetime_format: str = "%Y-%m-%d %H:%M:
     module_logger.debug(f"Function parse_datetime called "
                         f"with datetime_str: '{datetime_str}' and datetime_format: '{datetime_format}'.")
     try:
-        datetime_dt =  datetime.datetime.strptime(datetime_str, datetime_format)
-    except TypeError as e:
-        module_logger.error(f"Invalid 'datetime_str' argument type, 'str' expected.")
+        datetime_dt = datetime.datetime.strptime(datetime_str, datetime_format)
+    except TypeError:
+        module_logger.error("Invalid 'datetime_str' argument type, 'str' expected.")
         datetime_dt = datetime.datetime.now()
     except ValueError:
         module_logger.error(

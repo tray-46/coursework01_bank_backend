@@ -1,12 +1,14 @@
 """module with functions for generating data in JSON format for web pages"""
 
-import pandas as pd
 import json
-from src.utils.general import parse_datetime, get_greeting_by_time, get_currency_overview, get_stock_overview
-from src.utils.logger import get_logger
-from config import USER_SETTINGS
-from src.utils.transactions_processing import filter_transactions_by_date, get_cards_stats, get_top_expenses, get_expenses_overview, get_income_overview
 
+import pandas as pd
+
+from config import USER_SETTINGS
+from src.utils.general import get_currency_overview, get_greeting_by_time, get_stock_overview, parse_datetime
+from src.utils.logger import get_logger
+from src.utils.transactions_processing import (filter_transactions_by_date, get_cards_stats, get_expenses_overview,
+                                               get_income_overview, get_top_expenses)
 
 module_logger = get_logger(__name__)
 
@@ -23,7 +25,7 @@ def response_to_main_page(transactions_data: pd.DataFrame, datetime_str: str) ->
         filtered_transactions = filter_transactions_by_date(transactions_data, datetime_dt)
         expenses = filtered_transactions.loc[(transactions_data["Сумма операции"] < 0)]
 
-        result = dict()
+        result: dict[str, str | list] = dict()
         result["greeting"] = get_greeting_by_time(datetime_dt)
         result["cards"] = get_cards_stats(expenses)
         result["top_transactions"] = get_top_expenses(expenses)
@@ -50,7 +52,7 @@ def response_to_events_page(transactions_data: pd.DataFrame, datetime_str: str, 
     try:
         filtered_transactions = filter_transactions_by_date(transactions_data, datetime_dt, data_span)
 
-        result = dict()
+        result: dict[str, dict | list] = dict()
         result["expenses"] = get_expenses_overview(filtered_transactions)
         result["income"] = get_income_overview(filtered_transactions)
         result["currency_rates"] = get_currency_overview(USER_SETTINGS.get("user_currencies", {}))
