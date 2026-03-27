@@ -89,3 +89,16 @@ def get_stock_overview(ticker_list: list[str]) -> list[dict]:
     except Exception as e:
         module_logger.error(f"Error occurred: {e}.")
         return result
+
+
+def check_transactions_dataframe(transactions_data: pd.DataFrame) -> bool:
+    """
+    function for checking transactions dataframe for required columns
+    :param transactions_data: DataFrame with transactions data
+    :return: bool
+    """
+    required_columns = {"Дата операции", "Номер карты", "Статус", "Сумма операции", "Кэшбэк", "Категория", "Описание",}
+    if required_columns.issubset(transactions_data.columns):
+        return True
+    else:
+        return False

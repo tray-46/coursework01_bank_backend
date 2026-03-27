@@ -5,6 +5,7 @@ from unittest.mock import MagicMock, Mock, patch
 
 import pytest
 import requests
+import pandas as pd
 
 import src.utils.general
 
@@ -65,3 +66,12 @@ def test_get_stock_overview_base(mocked_get_stock_prices: Mock) -> None:
 def test_get_stock_overview_error(mocked_get_stock_prices: Mock) -> None:
     mocked_get_stock_prices.side_effect = requests.exceptions.HTTPError
     assert src.utils.general.get_stock_overview(["NVDA"]) == []
+
+
+def test_check_transactions_dataframe_true(sample_dataframe: pd.DataFrame) -> None:
+    assert src.utils.general.check_transactions_dataframe(sample_dataframe)
+
+
+def test_check_transactions_dataframe_false() -> None:
+    df = pd.DataFrame()
+    assert not src.utils.general.check_transactions_dataframe(df)
