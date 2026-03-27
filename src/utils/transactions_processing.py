@@ -11,7 +11,7 @@ module_logger = get_logger(__name__)
 
 
 def filter_transactions_by_date(
-        transactions_data: pd.DataFrame, date_end: datetime, data_span: Optional[str] = "M"
+    transactions_data: pd.DataFrame, date_end: datetime, data_span: Optional[str] = "M"
 ) -> pd.DataFrame:
     """
     function to get transactions data filtered by given date range
@@ -21,6 +21,7 @@ def filter_transactions_by_date(
     expected values:
     "W" - beginning of the week,
     "M" - beginning of the month,
+    "M3" - three months from date_end,
     "Y" - beginning of the year,
     "ALL" - all available data prior to date_end.
     if data_span without expected values "M" key applied
@@ -31,7 +32,7 @@ def filter_transactions_by_date(
     )
     transactions_data["datetime"] = pd.to_datetime(transactions_data["Дата операции"], format="%d.%m.%Y %H:%M:%S")
 
-    date_spans = ["W", "M", "Y", "ALL"]
+    date_spans = ["W", "M", "M3", "Y", "ALL"]
     if data_span not in date_spans:
         module_logger.info(f"'{data_span}' without expected date_spans values, default value applied.")
         data_span = "M"
@@ -43,6 +44,8 @@ def filter_transactions_by_date(
             )
         case "M":
             period_start = datetime(date_end.year, date_end.month, 1)
+        case "M3":
+            period_start = datetime(date_end.year + (date_end.month - 3) // 12, (date_end.month - 3) % 12 + 1, 1)
         case "Y":
             period_start = datetime(date_end.year, 1, 1)
         case "ALL":
@@ -50,7 +53,7 @@ def filter_transactions_by_date(
 
     filtered_transactions = transactions_data[
         (transactions_data["datetime"].between(period_start, date_end)) & (transactions_data["Статус"] == "OK")
-        ].reset_index(drop=True)
+    ].reset_index(drop=True)
     module_logger.info("Function filter_transactions_by_date completed successfully.")
     return filtered_transactions
 
@@ -184,16 +187,20 @@ def prepare_transactions_data(transactions_data: pd.DataFrame) -> list[dict]:
     """
     function for preparing transactions data for further analysis
     :param transactions_data: DataFrame with transactions data
-    :return: list of dicts with transactions data: srt with date of transaction in required format and sum of transaction
+    :return: list of dicts with transactions data:
+    srt with date of transaction in required format and sum of transaction
     """
     module_logger.debug("Function prepare_transactions_data called.")
     filtered_transactions_data = transactions_data[
-        (transactions_data["Статус"] == "OK") & (transactions_data["Сумма операции"] < 0) & (
-            ~transactions_data["Категория"].isin(["Переводы", "Наличные"]))]
+        (transactions_data["Статус"] == "OK")
+        & (transactions_data["Сумма операции"] < 0)
+        & (~transactions_data["Категория"].isin(["Переводы", "Наличные"]))
+    ]
 
     selected_columns = filtered_transactions_data[["Дата операции", "Сумма операции"]]
-    selected_columns["Дата операции"] = pd.to_datetime(selected_columns["Дата операции"],
-                                                       format="%d.%m.%Y %H:%M:%S").dt.strftime("%Y-%m-%d")
+    selected_columns["Дата операции"] = pd.to_datetime(
+        selected_columns["Дата операции"], format="%d.%m.%Y %H:%M:%S"
+    ).dt.strftime("%Y-%m-%d")
     selected_columns["Сумма операции"] = selected_columns["Сумма операции"].apply(abs)
     prepared_data = selected_columns.to_dict("records")
     module_logger.info("Function prepare_transactions_data completed successfully.")

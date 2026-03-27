@@ -479,4 +479,4 @@ def test_get_income_overview(sample_dataframe: pd.DataFrame) -> None:
 
 
 def test_prepare_transactions_data(sample_dataframe: pd.DataFrame) -> None:
-    assert prepare_transactions_data(sample_dataframe) == [{'Дата операции': '2026-01-01', 'Сумма операции': 100}]
+    assert prepare_transactions_data(sample_dataframe) == [{"Дата операции": "2026-01-01", "Сумма операции": 100}]
