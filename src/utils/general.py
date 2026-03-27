@@ -2,6 +2,8 @@
 
 import datetime
 
+import pandas as pd
+
 from src.utils.external_api import get_currency_rates, get_stock_prices
 from src.utils.logger import get_logger
 
@@ -97,7 +99,15 @@ def check_transactions_dataframe(transactions_data: pd.DataFrame) -> bool:
     :param transactions_data: DataFrame with transactions data
     :return: bool
     """
-    required_columns = {"Дата операции", "Номер карты", "Статус", "Сумма операции", "Кэшбэк", "Категория", "Описание",}
+    required_columns = {
+        "Дата операции",
+        "Номер карты",
+        "Статус",
+        "Сумма операции",
+        "Кэшбэк",
+        "Категория",
+        "Описание",
+    }
     if required_columns.issubset(transactions_data.columns):
         return True
     else:

@@ -3,9 +3,9 @@
 import datetime
 from unittest.mock import MagicMock, Mock, patch
 
+import pandas as pd
 import pytest
 import requests
-import pandas as pd
 
 import src.utils.general
 
