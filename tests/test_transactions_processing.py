@@ -11,6 +11,7 @@ from src.utils.transactions_processing import (
     get_expenses_overview,
     get_income_overview,
     get_top_expenses,
+    prepare_transactions_data,
 )
 
 
@@ -475,3 +476,7 @@ def test_get_expenses_overview_base(sample_dataframe: pd.DataFrame) -> None:
 def test_get_income_overview(sample_dataframe: pd.DataFrame) -> None:
     expected = {"total_amount": 100, "main": [{"amount": 100, "category": "Переводы"}]}
     assert get_income_overview(sample_dataframe) == expected
+
+
+def test_prepare_transactions_data(sample_dataframe: pd.DataFrame) -> None:
+    assert prepare_transactions_data(sample_dataframe) == [{'Дата операции': '2026-01-01', 'Сумма операции': 100}]
