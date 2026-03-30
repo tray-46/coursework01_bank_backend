@@ -23,6 +23,7 @@ def save_dataframe_to_file(file_name: Optional[str] = None) -> Callable:
             else:
                 file_path = ROOT_DIR / "data" / file_name
             result = function(*args, **kwargs)
+            file_path.parent.mkdir(parents=True, exist_ok=True)
             with open(file_path, "w", encoding="utf-8") as out_file:
                 json.dump(
                     result.reset_index().select_dtypes(exclude=["datetime64"]).to_dict("records"),
