@@ -171,6 +171,78 @@ def test_filter_transactions_by_date_m(sample_dataframe: pd.DataFrame) -> None:
     pd.testing.assert_frame_equal(result, expected)
 
 
+def test_filter_transactions_by_date_3m(sample_dataframe: pd.DataFrame) -> None:
+    dt = datetime(2026, 3, 25)
+    expected = pd.DataFrame(
+        {
+            "Дата операции": [
+                "01.01.2026 0:0:0",
+                "01.03.2026 0:0:0",
+            ],
+            "Дата платежа": [
+                "01.01.2026",
+                "01.03.2026",
+            ],
+            "Номер карты": [
+                "*1111",
+                "*1112",
+            ],
+            "Статус": [
+                "OK",
+                "OK",
+            ],
+            "Сумма операции": [
+                -100,
+                100,
+            ],
+            "Валюта операции": [
+                "RUB",
+                "RUB",
+            ],
+            "Сумма платежа": [
+                -100,
+                100,
+            ],
+            "Валюта платежа": [
+                "RUB",
+                "RUB",
+            ],
+            "Кэшбэк": [
+                1,
+                0,
+            ],
+            "Категория": [
+                "Супермаркеты",
+                "Переводы",
+            ],
+            "MCC": [
+                5411,
+                np.nan,
+            ],
+            "Описание": [
+                "Магнит",
+                "Пополнение через Газпромбанк",
+            ],
+            "Бонусы (включая кэшбэк)": [
+                1.00,
+                0.00,
+            ],
+            "Округление на «Инвесткопилку»": [
+                0.00,
+                0.00,
+            ],
+            "Сумма операции с округлением": [
+                100,
+                100,
+            ],
+            "datetime": [datetime(2026, 1, 1), datetime(2026, 3, 1)],
+        }
+    )
+    result = filter_transactions_by_date(sample_dataframe, dt, "M3")
+    assert isinstance(result, pd.DataFrame)
+    pd.testing.assert_frame_equal(result, expected)
+
+
 def test_filter_transactions_by_date_all(sample_dataframe: pd.DataFrame) -> None:
     dt = datetime(2026, 3, 25)
     expected = pd.DataFrame(

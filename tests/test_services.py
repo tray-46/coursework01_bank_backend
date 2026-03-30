@@ -51,7 +51,7 @@ def test_search_phone_numbers(sample_dataframe: pd.DataFrame) -> None:
         ]
     )
     df = pd.concat([sample_dataframe, new_row], ignore_index=True)
-    assert search_phone_numbers((df)) == (
+    assert search_phone_numbers(df) == (
         '[{"Дата операции": "01.03.2026 0:0:0", "Дата платежа": NaN, "Номер карты": NaN, "Статус": "OK", '
         '"Сумма операции": -100, "Валюта операции": NaN, "Сумма платежа": NaN, "Валюта платежа": NaN, '
         '"Кэшбэк": NaN, "Категория": "Мобильная связь", "MCC": NaN, "Описание": "Yota +7 987 654-32-10", '

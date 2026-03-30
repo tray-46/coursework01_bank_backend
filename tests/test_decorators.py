@@ -1,15 +1,16 @@
 """test_decorators.py with tests for decorators.py module functions"""
-import os
-import pathlib
+
 import json
+import pathlib
 from datetime import datetime
 
 import pandas as pd
+import pytest
 
 from src.utils.decorators import save_dataframe_to_file
 
 
-def test_save_dataframe_to_specified_file(monkeypatch, tmp_path) -> None:
+def test_save_dataframe_to_specified_file(monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path) -> None:
     monkeypatch.setattr("src.utils.decorators.ROOT_DIR", tmp_path)
 
     def empty_df() -> pd.DataFrame:
@@ -27,7 +28,8 @@ def test_save_dataframe_to_specified_file(monkeypatch, tmp_path) -> None:
         content = json.load(file)
     assert content == []
 
-def test_save_dataframe_to_default_file(monkeypatch, tmp_path) -> None:
+
+def test_save_dataframe_to_default_file(monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path) -> None:
     monkeypatch.setattr("src.utils.decorators.ROOT_DIR", tmp_path)
 
     def empty_df() -> pd.DataFrame:
