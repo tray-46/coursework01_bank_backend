@@ -35,7 +35,6 @@ def main() -> None:
             transactions = load_transactions_xlsx(user_input)
         except Exception as e:
             module_logger.error(f"Error {e}")
-    # print(transactions)
     if not check_transactions_dataframe(transactions):
         print("Bad data set - some columns missing")
         module_logger.error(f"Bad data set - some columns missing")
@@ -103,3 +102,4 @@ def main() -> None:
 if __name__ == "__main__":
     module_logger.info("Starting application")
     main()
+    module_logger.info("Application finished")
