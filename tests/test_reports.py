@@ -1,4 +1,5 @@
 """test_reports.py with tests for reports.py module functions"""
+
 import datetime
 from unittest.mock import MagicMock
 
@@ -29,7 +30,7 @@ def test_spending_by_category_with_date(sample_dataframe: pd.DataFrame) -> None:
         "Бонусы (включая кэшбэк)": [1.0],
         "Округление на «Инвесткопилку»": [0.0],
         "Сумма операции с округлением": [100],
-        "datetime": [datetime.datetime(2026, 1, 1)]
+        "datetime": [datetime.datetime(2026, 1, 1)],
     }
     expected = pd.DataFrame(data)
     result = spending_by_category(sample_dataframe, "Супермаркеты", DT_STR)
@@ -58,7 +59,7 @@ def test_spending_by_category_without_date(sample_dataframe: pd.DataFrame, monke
         "Бонусы (включая кэшбэк)": [1.0],
         "Округление на «Инвесткопилку»": [0.0],
         "Сумма операции с округлением": [100],
-        "datetime": [datetime.datetime(2026, 1, 1)]
+        "datetime": [datetime.datetime(2026, 1, 1)],
     }
     expected = pd.DataFrame(data)
     result = spending_by_category(sample_dataframe, "Супермаркеты")
